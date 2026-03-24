@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Управление откликами</h1>
+{% for r in responses %}
+    <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+        <p><b>К объявлению:</b> {{ r.ad.title }}</p>
+        <p><b>От:</b> {{ r.author.username }}</p>
+        <p><b>Текст:</b> {{ r.text }}</p>
+        {% if not r.status %}
+            <a href="{% url 'accept_response' r.id %}">Принять</a> | 
+        {% else %}
+            <span style="color: green;">Принято ✅</span> | 
+        {% endif %}
+        <a href="{% url 'delete_response' r.id %}" style="color: red;">Удалить</a>
+    </div>
+{% endfor %}
+{% endblock %}

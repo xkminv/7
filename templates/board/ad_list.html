@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Доска объявлений MMO</h1>
+<a href="{% url 'ad_create' %}">Создать объявление</a> | <a href="{% url 'dashboard' %}">Мои отклики</a>
+<hr>
+{% for ad in ads %}
+    <div><h3><a href="{% url 'ad_detail' ad.id %}">{{ ad.title }}</a></h3>
+    <p>Категория: {{ ad.get_category_display }}</p></div><hr>
+{% endfor %}
+{% endblock %}
